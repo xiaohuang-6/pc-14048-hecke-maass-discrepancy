@@ -1,0 +1,31 @@
+PC-014048 HECKE-MAASS DISCREPANCY VERIFIED
+flint_dps: 80
+manifest_shards: 8/8 PASS (solve.py=42a9f222b851bc80)
+sympy_exact_checks: PASS (Thm1-4 identities, optimal p=4, Gamma_R pi-powers, J T_n = T_n J)
+theorem1_Y_star: [1.6672450358, 1.6672450359]
+theorem1_y_star: [1.2912184307, 1.2912184308]
+theorem1_x_star: [0.3194484597, 0.3194484598]
+theorem1_r_max: [0.3781538063, 0.3781538064]
+theorem1_alpha_max: [0.4341376060, 0.4341376061]
+theorem1_global_proof: PASS (cubic irred, Q/Q'/Q''>0, finite c in {0,1} 3-pair tie)
+theorem2_C_h_rmax: [19.3851033384, 19.3851033385]
+theorem2_C_h_1: [19.8088872359, 19.8088872360]
+theorem2_quad_check: max|h|/bd=0.99992, max|h-P_leg|=2.35e-38
+theorem3_optimal_Lp: p=4 for beta<43/57 (r<=t^{-41/76} at beta=1/2), p=inf for beta>43/57
+theorem4_weyl_constants: c0=[0.7239535195, 0.7239535196], 4/(pi*c0)<=1.75873, M0=32
+hejhal_replay_6forms: PASS (max_res0=7.18e-23, max_h12=1.09e-12, max_orth=5.15e-13, cusp_tail=2.30e-15)
+parity_selection_odd_ip_max: 2.78e-17
+odd_0_D_grid: t=9.53369526, D_grid>=0.544157 (at x0.00_y1.414_r0.34), D_grid*sqrt(t)=1.6802
+odd_1_D_grid: t=12.17300832, D_grid>=0.430741 (at x0.00_y1.414_r0.34), D_grid*sqrt(t)=1.5028
+odd_2_D_grid: t=14.35850952, D_grid>=0.162421 (at x0.15_y1.80_r0.20), D_grid*sqrt(t)=0.6155
+odd_3_D_grid: t=16.13807317, D_grid>=0.202390 (at z_star_0.378), D_grid*sqrt(t)=0.8130
+shard_0: cap=10, hit_bnd=False, |dt|=1.74e-08, h6=-1.87e-01, KS=1.15e+08, noninj=0/128, mass_RMSE=0.0036
+shard_1: cap=10, hit_bnd=False, |dt|=8.07e-08, h6=+2.92e-02, KS=1.41e+07, noninj=0/128, mass_RMSE=0.0052
+shard_2: cap=10, hit_bnd=False, |dt|=1.05e-07, h6=-2.29e-03, KS=9.11e+05, noninj=0/128, mass_RMSE=0.0036
+shard_3: cap=10, hit_bnd=False, |dt|=3.59e-08, h6=-5.36e-05, KS=9.95e+03, noninj=0/128, mass_RMSE=0.0019
+shard_4: cap=12, hit_bnd=True, |dt|=6.00e-03, h6=+2.77e+11, KS=1.82e+26, noninj=0/128, mass_RMSE=0.0867
+shard_5: cap=12, hit_bnd=True, |dt|=6.01e-03, h6=-1.06e+10, KS=5.07e+24, noninj=0/128, mass_RMSE=0.0978
+shard_6: cap=12, hit_bnd=False, |dt|=1.16e-08, h6=+2.02e-04, KS=4.79e+09, noninj=0/128, mass_RMSE=0.0037
+shard_7: cap=12, hit_bnd=False, |dt|=3.59e-08, h6=+8.42e-06, KS=1.41e+08, noninj=0/128, mass_RMSE=0.0021
+tamper_tests: 12/12 PASSED
+privacy_and_hygiene: PASS (10 text + 8 gz files, 0 CRLF, 0 trailing ws, 0 draft markers, 0 private matches)
