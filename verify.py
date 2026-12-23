@@ -187,22 +187,28 @@ def verify_sympy_exact() -> None:
     sr_lhs = sp.expand_trig(sp.sinh(r))
     assert sp.simplify(sr_lhs - 2 * sp.sinh(r / 2) * sp.cosh(r / 2)) == 0
 
-    # Theorem 3: exact optimal L^p = 4 exponent and crossover at beta = 43/57
+    # Theorem 3: exact optimal L^p = 4 exponent via Ki (2026) ||u||_4 <<_eps t^eps, crossover beta = alpha = 5/6
     beta, xv, yv = sp.symbols("beta xv yv", positive=True)
-    alpha_hi = (beta + sp.Rational(5, 6) - xv * (sp.Rational(5, 6) - sp.Rational(3, 76))) / (2 - xv)
+    alpha_hi = (beta + sp.Rational(5, 6) * (1 - xv)) / (2 - xv)
     d_hi = sp.factor(sp.diff(alpha_hi, xv))
-    assert sp.simplify(d_hi - (57 * beta - 43) / (57 * (xv - 2) ** 2)) == 0
-    assert sp.solve(sp.numer(d_hi), beta) == [sp.Rational(43, 57)]
-    assert alpha_hi.subs({beta: sp.Rational(1, 2), xv: 1}) == sp.Rational(41, 76)
+    assert sp.simplify(d_hi - (6 * beta - 5) / (6 * (xv - 2) ** 2)) == 0
+    assert sp.solve(sp.numer(d_hi), beta) == [sp.Rational(5, 6)]
+    assert alpha_hi.subs({beta: sp.Rational(1, 2), xv: 1}) == sp.Rational(1, 2)
     assert alpha_hi.subs({beta: sp.Rational(1, 2), xv: 0}) == sp.Rational(2, 3)
-    assert alpha_hi.subs({beta: sp.Rational(43, 57), xv: 1}) == sp.Rational(181, 228)
-    assert alpha_hi.subs({beta: sp.Rational(43, 57), xv: 0}) == sp.Rational(181, 228)
-    assert sp.Rational(3, 4) - sp.Rational(41, 76) == sp.Rational(4, 19)
-    assert sp.Rational(2, 3) - sp.Rational(41, 76) == sp.Rational(29, 228)
+    assert alpha_hi.subs({beta: sp.Rational(5, 6), xv: 1}) == sp.Rational(5, 6)
+    assert alpha_hi.subs({beta: sp.Rational(5, 6), xv: 0}) == sp.Rational(5, 6)
+    assert sp.Rational(41, 76) - sp.Rational(1, 2) == sp.Rational(3, 76)
+    assert sp.Rational(3, 4) - sp.Rational(1, 2) == sp.Rational(1, 4)
+    assert sp.Rational(2, 3) - sp.Rational(1, 2) == sp.Rational(1, 6)
     assert sp.solve(alpha_hi.subs(xv, 0) - 1, beta) == [sp.Rational(7, 6)]
-    assert sp.solve(alpha_hi.subs(xv, 1) - 1, beta) == [sp.Rational(73, 76)]
-    alpha_lo = sp.Rational(3, 76) + beta / (2 * yv)
+    assert sp.solve(alpha_hi.subs(xv, 1) - 1, beta) == [1]
+    alpha_lo = beta / (2 * yv)
     assert sp.simplify(sp.diff(alpha_lo, yv) + beta / (2 * yv**2)) == 0
+    # Comparison remark: Humphries-Khan (2025) ||u||_4 <<_eps t^{3/152+eps}
+    alpha_hk = (beta + sp.Rational(5, 6) - xv * (sp.Rational(5, 6) - sp.Rational(3, 76))) / (2 - xv)
+    assert sp.solve(sp.numer(sp.factor(sp.diff(alpha_hk, xv))), beta) == [sp.Rational(43, 57)]
+    assert alpha_hk.subs({beta: sp.Rational(1, 2), xv: 1}) == sp.Rational(41, 76)
+    assert alpha_hk.subs({beta: sp.Rational(43, 57), xv: 1}) == sp.Rational(181, 228)
 
     # Theorem 4: exact Gamma_R power-of-pi ratios for Watson & Eisenstein, plus 2 e^{1/2} sinh(1/2) = e - 1
     pi_s = sp.symbols("pi_s", positive=True)
@@ -369,11 +375,11 @@ def verify_theorem2_arb_and_quad(r_max_arb: arb, C_h_override: float | None = No
 
 def verify_theorem3_crossover(beta_override: sp.Rational | None = None, alpha4_override: sp.Rational | None = None) -> None:
     beta, xv = sp.symbols("beta xv", positive=True)
-    alpha_hi = (beta + sp.Rational(5, 6) - xv * (sp.Rational(5, 6) - sp.Rational(3, 76))) / (2 - xv)
+    alpha_hi = (beta + sp.Rational(5, 6) * (1 - xv)) / (2 - xv)
     d_hi = sp.factor(sp.diff(alpha_hi, xv))
-    b_cross = sp.Rational(43, 57) if beta_override is None else beta_override
+    b_cross = sp.Rational(5, 6) if beta_override is None else beta_override
     assert sp.simplify(d_hi.subs(beta, b_cross)) == 0, f"not crossover: beta={b_cross}"
-    a4 = sp.Rational(41, 76) if alpha4_override is None else alpha4_override
+    a4 = sp.Rational(1, 2) if alpha4_override is None else alpha4_override
     assert sp.simplify(alpha_hi.subs({beta: sp.Rational(1, 2), xv: 1}) - a4) == 0, f"wrong alpha4={a4}"
 
 
@@ -592,10 +598,10 @@ def run_tamper_tests(shards: dict[int, dict], analysis: dict, r_max_arb: arb) ->
     t4 = lambda: verify_theorem2_arb_and_quad(r_max_arb, C_h_override=3.0)
     # 5. Injected odd-parity inner product fails parity selection check
     t5 = lambda: check_parity_selection(1e-3)
-    # 6. Wrong crossover exponent beta = 42/57 fails Theorem 3 derivative zero
-    t6 = lambda: verify_theorem3_crossover(beta_override=sp.Rational(42, 57))
-    # 7. Wrong p=4 radius exponent 40/76 fails Theorem 3 optimality
-    t7 = lambda: verify_theorem3_crossover(alpha4_override=sp.Rational(40, 76))
+    # 6. Old HK crossover exponent beta = 43/57 fails Ki (2026) derivative zero
+    t6 = lambda: verify_theorem3_crossover(beta_override=sp.Rational(43, 57))
+    # 7. Old HK p=4 radius exponent 41/76 fails Ki (2026) optimality
+    t7 = lambda: verify_theorem3_crossover(alpha4_override=sp.Rational(41, 76))
 
     # 8. Single-byte flip in decompressed shard results_0.json fails SHA-256 manifest
     raw0 = bytearray(gzip.decompress(open(os.path.join(DATA_DIR, "results_0.json.gz"), "rb").read()))
@@ -649,7 +655,7 @@ def main() -> None:
     print(f"theorem2_C_h_rmax: {t2['C_h_rmax']}")
     print(f"theorem2_C_h_1: {t2['C_h_1']}")
     print(f"theorem2_quad_check: max|h|/bd={t2['max_ratio']}, max|h-P_leg|={t2['max_leg_err']}")
-    print("theorem3_optimal_Lp: p=4 for beta<43/57 (r<=t^{-41/76} at beta=1/2), p=inf for beta>43/57")
+    print("theorem3_optimal_Lp: p=4 for beta<5/6 (r<=t^{-1/2} at beta=1/2, +3/76 vs HK), p=inf for beta>5/6")
     print(f"theorem4_weyl_constants: c0={t4['c0']}, 4/(pi*c0)<={t4['pref']}, M0={t4['M0_req']}")
     print(
         f"hejhal_replay_6forms: PASS (max_res0={rep['max_res_replay']:.2e}, "

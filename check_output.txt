@@ -11,7 +11,7 @@ theorem1_global_proof: PASS (cubic irred, Q/Q'/Q''>0, finite c in {0,1} 3-pair t
 theorem2_C_h_rmax: [19.3851033384, 19.3851033385]
 theorem2_C_h_1: [19.8088872359, 19.8088872360]
 theorem2_quad_check: max|h|/bd=0.99992, max|h-P_leg|=2.35e-38
-theorem3_optimal_Lp: p=4 for beta<43/57 (r<=t^{-41/76} at beta=1/2), p=inf for beta>43/57
+theorem3_optimal_Lp: p=4 for beta<5/6 (r<=t^{-1/2} at beta=1/2, +3/76 vs HK), p=inf for beta>5/6
 theorem4_weyl_constants: c0=[0.7239535195, 0.7239535196], 4/(pi*c0)<=1.75873, M0=32
 hejhal_replay_6forms: PASS (max_res0=7.18e-23, max_h12=1.09e-12, max_orth=5.15e-13, cusp_tail=2.30e-15)
 parity_selection_odd_ip_max: 2.78e-17

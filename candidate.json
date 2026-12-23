@@ -14,11 +14,12 @@
     "theorem1_alpha_max": "[0.4341376060, 0.4341376061]",
     "theorem2_C_h_rmax": "[19.3851033384, 19.3851033385]",
     "theorem2_C_h_1": "[19.8088872359, 19.8088872360]",
-    "theorem3_unconditional_radius_exp_beta_half": "41/76",
-    "theorem3_optimal_Lp_crossover_beta": "43/57",
-    "theorem3_crossover_alpha": "181/228",
-    "theorem3_sogge_improvement": "4/19",
-    "theorem3_iwaniec_sarnak_improvement": "29/228",
+    "theorem3_unconditional_radius_exp_beta_half": "1/2",
+    "theorem3_optimal_Lp_crossover_beta": "5/6",
+    "theorem3_crossover_alpha": "5/6",
+    "theorem3_humphries_khan_improvement": "3/76",
+    "theorem3_sogge_improvement": "1/4",
+    "theorem3_iwaniec_sarnak_improvement": "1/6",
     "theorem4_weyl_c0": "[0.7239535195, 0.7239535196]",
     "theorem4_compact_multiplicity_M0": 32,
     "conditional_GLH_bound": "D(u) <<_eps t^(-1/2 + eps)"
@@ -61,7 +62,9 @@
     "arXiv:2403.14591v2",
     "doi:10.1090/S0894-0347-02-00410-1",
     "doi:10.1016/0022-1236(88)90081-X",
-    "doi:10.1090/memo/0469"
+    "doi:10.1090/memo/0469",
+    "doi:10.4007/annals.2026.204.2.5",
+    "arXiv:2302.02625v2"
   ],
   "verification": "sh verify.sh"
 }
